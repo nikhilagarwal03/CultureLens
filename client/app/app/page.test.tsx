@@ -51,7 +51,7 @@ describe("AppDashboardPage", () => {
   it("renders dashboard content when authenticated", () => {
     render(<AppDashboardPage />);
     expect(screen.getByText(/Welcome, Test User/i)).toBeInTheDocument();
-    expect(screen.getByPlaceholderText(/Type a reference/i)).toBeInTheDocument();
+    expect(screen.getByRole("textbox")).toBeInTheDocument();
   });
 
   it("handles search submission successfully", async () => {
@@ -60,7 +60,7 @@ describe("AppDashboardPage", () => {
 
     render(<AppDashboardPage />);
     
-    const input = screen.getByPlaceholderText(/Type a reference/i);
+    const input = screen.getByRole("textbox");
     fireEvent.change(input, { target: { value: "What is cricket?" } });
     
     const form = input.closest("form");

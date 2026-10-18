@@ -28,8 +28,10 @@ export const POST = withApiHandler(
       userLanguage,
     });
 
-    // Increment searches metric
-    await incrementSearches();
+    // Increment searches metric (best-effort)
+    await incrementSearches().catch((err) => {
+      console.error("[ExplainRoute] Failed to increment search metrics:", err);
+    });
 
     const saved = await persistSearchHistory({
       queryText: text,

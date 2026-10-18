@@ -87,7 +87,7 @@ export function ShareModal({
                 <>
                   <div className="mb-5 flex flex-col items-center">
                     <div className="flex w-full items-center gap-2 rounded-xl bg-panel/90 px-3 py-2.5 ring-1 ring-accent/30">
-                      <span className="truncate text-sm font-medium text-ink-soft" style={{ maxWidth: 180 }}>{shareLink}</span>
+                      <span className="min-w-0 flex-1 truncate text-sm font-medium text-ink-soft">{shareLink}</span>
                       <button
                         onClick={handleCopy}
                         className={`ml-auto flex items-center gap-1 rounded-lg px-2 py-1 text-xs font-semibold transition ${copied ? "bg-accent/10 text-accent" : "bg-black/5 text-ink"}`}

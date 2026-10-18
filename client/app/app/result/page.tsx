@@ -83,7 +83,11 @@ export default function ResultPage() {
           language: "en",
         }
       );
-      const link = `${clientEnv.appUrl}${payload.shareUrl}`;
+      const origin = typeof window !== "undefined" && window.location.origin
+        ? window.location.origin
+        : clientEnv.appUrl;
+      const sharePath = payload.shareUrl.startsWith("/") ? payload.shareUrl : `/${payload.shareUrl}`;
+      const link = `${origin}${sharePath}`;
       setShareLink(link);
       toast({ message: "Share link created!", type: "success" });
     } catch (err) {

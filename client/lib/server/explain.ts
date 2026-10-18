@@ -95,9 +95,23 @@ export async function explainCulture(input: ExplainInput): Promise<ExplainOutput
       queryText: input.text,
     });
   } catch (err) {
-    if (err instanceof ApiError) {
+    if (err instanceof ApiError && err.status < 500) {
       throw err;
     }
-    throw err;
+    console.error("[ExplainCulture] AI provider unavailable, falling back to rule-based summary:", err);
+    const fallbackRaw = buildQuotaFallback({
+      detectedReference: detection.candidate || input.text,
+      analogyFallback: analogyMapping.fallbackAnalogy,
+      culturalContextSummary,
+    });
+    const normalizedFallback = formatExplainResponse({
+      raw: fallbackRaw,
+      detectedReference: detection.candidate,
+      analogyFallback: analogyMapping.fallbackAnalogy,
+    });
+    return await localizeExplainOutput(normalizedFallback, language, {
+      userCountry: input.userCountry,
+      queryText: input.text,
+    });
   }
 }

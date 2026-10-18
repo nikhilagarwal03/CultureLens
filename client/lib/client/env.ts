@@ -7,7 +7,12 @@ function normalizeBaseUrl(value: string | undefined): string {
 
 export const clientEnv = {
   appName: process.env.NEXT_PUBLIC_APP_NAME || "CultureLens",
-  appUrl: process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000",
+  get appUrl(): string {
+    if (typeof window !== "undefined" && window.location.origin) {
+      return window.location.origin;
+    }
+    return process.env.NEXT_PUBLIC_APP_URL || "https://culturelensai.vercel.app";
+  },
   apiBaseUrl: normalizeBaseUrl(process.env.NEXT_PUBLIC_API_BASE_URL),
   defaultUserLanguage: process.env.NEXT_PUBLIC_DEFAULT_USER_LANGUAGE || "en",
 };

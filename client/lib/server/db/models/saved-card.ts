@@ -26,7 +26,6 @@ const SavedCardSchema = new Schema<SavedCardDocument>(
   }
 );
 
-SavedCardSchema.index({ shareSlug: 1 }, { unique: true });
 
 export const SavedCardModel: Model<SavedCardDocument> =
   (models.SavedCard as Model<SavedCardDocument>) ||

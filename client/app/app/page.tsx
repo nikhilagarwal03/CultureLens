@@ -63,8 +63,7 @@ export default function AppDashboardPage() {
   const loadHistory = useCallback(async () => {
     setHistoryLoading(true);
     try {
-      setHistory([]);
-      setHistory(readRecentExplains());
+      setHistory(readRecentExplains() || []);
     } finally {
       setHistoryLoading(false);
     }
@@ -205,11 +204,11 @@ export default function AppDashboardPage() {
             </div>
           ) : null}
 
-          {!historyLoading && history.length === 0 ? (
+          {!historyLoading && (!history || history.length === 0) ? (
             <p className="mt-4 text-sm text-ink-soft">No searches yet. Your first explanation will appear here.</p>
           ) : null}
 
-          {!historyLoading && history.length > 0 ? (
+          {!historyLoading && history && history.length > 0 ? (
             <ul className="mt-4 space-y-2">
               {history.map((item) => (
                 <li key={item.id} className="relative surface-input rounded-[18px] p-3 ring-1">

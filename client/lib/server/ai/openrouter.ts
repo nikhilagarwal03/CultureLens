@@ -9,7 +9,9 @@ const OPENROUTER_API_URL = "https://openrouter.ai/api/v1/chat/completions";
   If the first fails (rate limit / outage), the next one is used.
 */
 const MODELS = [
-"openrouter/free"
+  process.env.OPENROUTER_MODEL || "qwen/qwen3.8-27b:free",
+  "openrouter/free",
+  "liquid/lfm-2.5-2.6b:free",
 ];
 
 function getOpenRouterApiKey(): string | null {
@@ -45,7 +47,7 @@ async function tryModel(
         Authorization: `Bearer ${apiKey}`,
         "Content-Type": "application/json",
         "HTTP-Referer":
-          process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000",
+          process.env.NEXT_PUBLIC_APP_URL || "https://culturelensai.vercel.app",
         "X-Title": process.env.NEXT_PUBLIC_APP_NAME || "CultureLens",
       },
       body: JSON.stringify({
