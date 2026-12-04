@@ -1,13 +1,7 @@
-'use client';
-import { useEffect, useState } from "react";
-import { motion } from "framer-motion";
-import { Eye } from "lucide-react";
+"use client";
 
-function getOrdinalSuffix(n: number): string {
-  const s = ['th', 'st', 'nd', 'rd'];
-  const v = n % 100;
-  return s[(v - 20) % 10] || s[v] || s[0];
-}
+import { useEffect, useState } from "react";
+import { Eye } from "lucide-react";
 
 export default function VisitorCounter() {
   const [count, setCount] = useState<number | null>(null);
@@ -42,37 +36,22 @@ export default function VisitorCounter() {
     fetchVisitorCount();
   }, []);
 
-  if (isLoading || count === null) {
-    return (
-      <div className="text-sm text-muted-foreground flex items-center gap-2">
-        <Eye className="size-4" />
-        <span className="opacity-50">Loading...</span>
-      </div>
-    );
-  }
-
+  /* RESTYLE: Rectangular 8px stat tag instead of capsule */
   return (
-    <motion.div 
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      className="text-sm text-muted-foreground flex items-center gap-2"
-      title="You are a unique visitor!"
+    <div
+      className="inline-flex min-h-[36px] items-center gap-2 rounded-[var(--radius-sm)] border border-[var(--border-card)] bg-surface-elevated px-3 py-1.5 text-xs font-medium text-ink-soft"
+      title="Unique visitors"
+      aria-label={
+        isLoading || count === null
+          ? "Loading visitor count"
+          : `${count.toLocaleString()} visitors`
+      }
     >
-      <Eye className="size-4" />
-      <span>
-        You are the{' '}
-        <motion.span
-          key={count}
-          initial={{ opacity: 0, y: 5 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="font-semibold text-foreground tabular-nums"
-          suppressHydrationWarning
-        >
-          {count.toLocaleString()}
-          <sup className="text-xs">{getOrdinalSuffix(count)}</sup>
-        </motion.span>
-        {' '}visitor
+      <Eye className="h-3.5 w-3.5 shrink-0 text-accent" aria-hidden="true" />
+      <span className="tabular-nums text-foreground">
+        {isLoading || count === null ? "—" : count.toLocaleString()}
       </span>
-    </motion.div>
+      <span>visitors</span>
+    </div>
   );
 }

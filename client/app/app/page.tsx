@@ -70,6 +70,15 @@ export default function AppDashboardPage() {
   }, []);
 
   useEffect(() => {
+    if (typeof window !== "undefined") {
+      const preset = new URLSearchParams(window.location.search).get("q");
+      if (preset) {
+        setQuery(preset);
+      }
+    }
+  }, []);
+
+  useEffect(() => {
     if (!isHydrated) return;
 
     // UPDATED GUARD: Only redirect if onboarding is NOT complete 
