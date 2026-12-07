@@ -8,7 +8,7 @@
 
 CultureLens explains memes, slang, and traditions from any culture using analogies drawn from the user's own — turning "I don't get it" into an instant, relatable explanation.
 
-[**Live Demo**](https://culturelensai.vercel.app) · [**Demo Video**](https://youtu.be/2RJXygec9Sc) · [**Write-up on Medium**](https://medium.com/@agarwalnikhil909/the-internet-is-global-but-culture-isnt-building-culturelens-016daef78f68) · [**Report an Issue**](https://github.com/nikhilagarwal03/CultureLens/issues)
+[**Live Demo**](https://culturelensai.vercel.app) · [**Launch Video (30s)**](docs/media/launch-video.mp4) · [**Demo Video**](https://youtu.be/2RJXygec9Sc) · [**Write-up on Medium**](https://medium.com/@agarwalnikhil909/the-internet-is-global-but-culture-isnt-building-culturelens-016daef78f68) · [**Report an Issue**](https://github.com/nikhilagarwal03/CultureLens/issues)
 
 ![Next.js](https://img.shields.io/badge/Next.js-16-000000?logo=next.js&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)
@@ -25,7 +25,7 @@ CultureLens explains memes, slang, and traditions from any culture using analogi
 
 - [Overview](#overview)
 - [How It Works](#how-it-works)
-- [Screenshots](#screenshots)
+- [Launch Video & Screenshots](#launch-video--screenshots)
 - [Features](#features)
 - [Engineering Highlights](#engineering-highlights)
 - [Tech Stack](#tech-stack)
@@ -73,15 +73,24 @@ Structured, Cached Response
 
 The final response is broken into five layers so users get a structured explanation, not a wall of text: **Reference**, **Origin Culture**, **Cultural Impact**, **Local Analogy**, and **Context**.
 
-## Screenshots
+## Launch Video & Screenshots
 
 <p align="center">
-  <img src="https://culturelensai.vercel.app/Screenshot%202.png" alt="CultureLens — main result view" width="640" style="border-radius: 10px; box-shadow: 0 2px 14px #0002; margin-bottom: 14px;" />
+  <a href="docs/media/launch-video.mp4" title="Watch the 30s CultureLens launch video">
+    <img src="docs/media/poster.jpg" alt="CultureLens — 30s Launch Video (click to watch)" width="720" />
+  </a>
 </p>
 <p align="center">
-  <img src="https://culturelensai.vercel.app/Screenshot%2001.png" alt="CultureLens — onboarding" width="300" style="border-radius: 10px; box-shadow: 0 2px 14px #0002; margin-right: 8px;" />
-  <img src="https://culturelensai.vercel.app/Screenshot%203.png" alt="CultureLens — shareable card" width="300" style="border-radius: 10px; box-shadow: 0 2px 14px #0002; margin-left: 8px;" />
+  <sub>Click the preview above to watch the <a href="docs/media/launch-video.mp4">30-second launch video (MP4)</a>.</sub>
 </p>
+
+| Hero & Lens Aesthetic | 4-Layer Cultural Breakdown |
+|---|---|
+| ![CultureLens — Hero](docs/media/screen-hero.jpg) | ![CultureLens — 4-Layer Breakdown](docs/media/screen-breakdown.jpg) |
+
+| One Reference, Every Culture | Shareable Cultural Cards |
+|---|---|
+| ![CultureLens — Country Switcher](docs/media/poster.jpg) | ![CultureLens — Share Card](docs/media/screen-share.jpg) |
 
 ## Features
 
