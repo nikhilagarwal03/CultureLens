@@ -2,7 +2,7 @@ import Link from "next/link";
 
 export default function NotFound() {
   return (
-    <main className="mx-auto flex min-h-[70vh] w-full max-w-5xl items-center px-6 py-12 sm:px-8">
+    <div className="mx-auto flex min-h-[70vh] w-full max-w-5xl items-center px-6 py-12 sm:px-8">
       <section className="shell-panel grid w-full gap-8 rounded-[28px] p-8 lg:grid-cols-[1.1fr_0.9fr] lg:p-10">
         <div>
           <p className="text-xs tracking-[0.18em] text-ink-soft uppercase">404 · Route not found</p>
@@ -37,6 +37,6 @@ export default function NotFound() {
           </ul>
         </div>
       </section>
-    </main>
+    </div>
   );
 }

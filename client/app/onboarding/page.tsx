@@ -120,7 +120,7 @@ export default function OnboardingPage() {
     <div className="relative min-h-screen overflow-hidden px-2 py-2 sm:px-6 sm:py-4">
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_12%_15%,rgba(105,226,255,0.11),transparent_36%),radial-gradient(circle_at_88%_12%,rgba(114,184,255,0.11),transparent_34%)]" />
 
-      <main className="relative mx-auto w-full max-w-6xl">
+      <div className="relative mx-auto w-full max-w-6xl">
         <motion.div
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
@@ -218,7 +218,7 @@ export default function OnboardingPage() {
             </div>
           </form>
         </motion.div>
-      </main>
+      </div>
     </div>
   );
 }

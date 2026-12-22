@@ -162,7 +162,7 @@ export function LandingPage() {
   return (
     /* RESTYLE: Removed decorative radial-gradient blobs; flat navy base comes from body */
     <div className="relative overflow-hidden">
-      <main className="relative mx-auto flex min-h-screen w-full max-w-6xl flex-col px-6 pb-16 pt-8 md:px-10 md:pt-10">
+      <div className="relative mx-auto flex min-h-screen w-full max-w-6xl flex-col px-6 pb-16 pt-8 md:px-10 md:pt-10">
         {/* Hero with static concentric lens rings behind right-hand card */}
         <section
           aria-labelledby="hero-heading"
@@ -476,7 +476,7 @@ export function LandingPage() {
             );
           })}
         </section>
-      </main>
+      </div>
     </div>
   );
 }

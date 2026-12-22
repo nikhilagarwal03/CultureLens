@@ -20,7 +20,7 @@ export default function DeveloperPage() {
   }, []);
 
   return (
-    <main className="mx-auto w-full max-w-6xl px-5 py-8 sm:px-2 sm:py-12">
+    <div className="mx-auto w-full max-w-6xl px-5 py-8 sm:px-2 sm:py-12">
       <section className="grid auto-rows-[minmax(170px,auto)] grid-cols-1 gap-4 md:grid-cols-4">
         <div className="shell-panel relative overflow-hidden rounded-[24px] p-7 md:col-span-3 md:row-span-2 md:p-10">
           <div className="absolute -right-12 -top-16 h-48 w-48 rounded-full border border-accent/20 bg-accent/10 blur-2xl" />
@@ -111,6 +111,6 @@ export default function DeveloperPage() {
           <p className="max-w-md text-sm leading-6 text-ink-soft">Made with curiosity in India, for anyone trying to understand what the internet means somewhere else.</p>
         </div>
       </section>
-    </main>
+    </div>
   );
 }

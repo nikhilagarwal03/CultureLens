@@ -150,7 +150,7 @@ export default function AppDashboardPage() {
   return (
     <>
       {isLoading && <ExplainLoading />}
-      <main className="mx-auto grid min-h-screen w-full max-w-7xl gap-6 px-4 py-8 sm:px-8 lg:grid-cols-[1fr_340px]">
+      <div className="mx-auto grid min-h-screen w-full max-w-7xl gap-6 px-4 py-8 sm:px-8 lg:grid-cols-[1fr_340px]">
         <section className="shell-panel rounded-[24px] p-5 sm:p-7">
           <p className="text-xs tracking-[0.12em] text-ink-soft uppercase">Dashboard</p>
           <h1 className="mt-2 text-3xl font-semibold tracking-tight sm:text-4xl">
@@ -186,7 +186,7 @@ export default function AppDashboardPage() {
           </p>
         </section>
 
-        <aside className="shell-panel rounded-[24px] p-5 sm:p-6">
+        <aside aria-label="Recent history" className="shell-panel rounded-[24px] p-5 sm:p-6">
           <div className="flex items-center justify-between">
             <h2 className="text-lg font-semibold tracking-tight">Recent history</h2>
             <div className="flex gap-2">
@@ -239,7 +239,7 @@ export default function AppDashboardPage() {
             </ul>
           ) : null}
         </aside>
-      </main>
+      </div>
     </>
   );
 }

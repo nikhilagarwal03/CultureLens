@@ -183,7 +183,7 @@ export default function ResultPage() {
 
   if (!result) {
     return (
-      <main className="mx-auto flex min-h-screen w-full max-w-3xl flex-col items-center justify-center px-6 text-center">
+      <div className="mx-auto flex min-h-screen w-full max-w-3xl flex-col items-center justify-center px-6 text-center">
         <h1 className="text-3xl font-semibold tracking-tight">No result found</h1>
         <p className="mt-3 text-ink-soft">Run a search from the dashboard first, then open this page.</p>
         <Link
@@ -192,12 +192,12 @@ export default function ResultPage() {
         >
           Back to Dashboard
         </Link>
-      </main>
+      </div>
     );
   }
 
   return (
-    <main className="mx-auto w-full max-w-6xl px-4 py-6 sm:px-8">
+    <div className="mx-auto w-full max-w-6xl px-4 py-6 sm:px-8">
       <motion.header
         initial={{ opacity: 0, y: -8 }}
         animate={{ opacity: 1, y: 0 }}
@@ -271,6 +271,6 @@ export default function ResultPage() {
         onCopyLink={() => void copy(shareLink ?? "", "Share link")}
         onShare={openSocialShare}
       />
-    </main>
+    </div>
   );
 }
