@@ -2,7 +2,8 @@
 
 import { FormEvent, useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
+import { ArrowRight, Globe2, Sparkles } from "lucide-react";
 import { findCountryByName } from "@/lib/client/countries";
 import { useAppState } from "@/components/providers/app-provider";
 import { CountrySelector } from "@/components/ui/country-selector";
@@ -14,6 +15,15 @@ type Draft = {
 };
 
 const DRAFT_KEY = "culturelens.onboarding.v1";
+
+const POPULAR_COUNTRIES = [
+  "India",
+  "United States",
+  "Japan",
+  "United Kingdom",
+  "Germany",
+  "Brazil",
+];
 
 function getStoredDraft(): Draft {
   if (typeof window === "undefined") {
@@ -39,12 +49,14 @@ function getStoredDraft(): Draft {
 
 export default function OnboardingPage() {
   const router = useRouter();
-  // Added completeOnboarding from AppProvider
+  const shouldReduceMotion = useReducedMotion();
   const { setUserProfile, completeOnboarding } = useAppState();
   const initialDraft = getStoredDraft();
 
   const [name, setName] = useState(initialDraft.name);
-  const [selectedCountry, setSelectedCountry] = useState(initialDraft.selectedCountry);
+  const [selectedCountry, setSelectedCountry] = useState(
+    initialDraft.selectedCountry
+  );
   const [error, setError] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
@@ -52,13 +64,10 @@ export default function OnboardingPage() {
     setUserProfile({
       name: payload.name,
       country: payload.country,
-      // Defaulting to empty; Lingo.dev handles automatic detection now
       preferredLanguage: "en",
     });
 
-    // Mark as complete in state/localStorage
     completeOnboarding();
-    
     window.localStorage.removeItem(DRAFT_KEY);
     router.push("/app");
   }
@@ -86,7 +95,7 @@ export default function OnboardingPage() {
     }
 
     if (!cleanCountry) {
-      setError("Please choose your country from the list.");
+      setError("Please choose your country from the list or map.");
       return;
     }
 
@@ -96,7 +105,6 @@ export default function OnboardingPage() {
     }
 
     setIsSubmitting(true);
-
     submitMandatoryDetails({
       name: cleanName,
       country: cleanCountry,
@@ -108,70 +116,79 @@ export default function OnboardingPage() {
     if (isSubmitting) return;
     setError(null);
     setIsSubmitting(true);
-    
-    // Using default fallback values for skipping
+
     submitMandatoryDetails({
       name: name.trim() || "Explorer",
       country: "United States",
     });
   }
 
-  return (
-    <div className="relative min-h-screen overflow-hidden px-2 py-2 sm:px-6 sm:py-4">
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_12%_15%,rgba(105,226,255,0.11),transparent_36%),radial-gradient(circle_at_88%_12%,rgba(114,184,255,0.11),transparent_34%)]" />
+  const cleanPreviewName = name.trim();
 
+  return (
+    <div className="relative px-4 py-8 sm:px-8 sm:py-10">
       <div className="relative mx-auto w-full max-w-6xl">
         <motion.div
-          initial={{ opacity: 0, y: 10 }}
+          initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.4 }}
-          className="shell-panel flex w-full flex-col rounded-[22px] p-2 sm:p-5"
+          transition={{ duration: 0.25, ease: "easeOut" }}
+          className="rounded-[var(--radius-md)] border border-[var(--border-card)] bg-panel p-5 sm:p-8"
         >
-          <div className="mb-3 border-b border-ink-soft/15 pb-3">
-            <h1 className="text-2xl sm:text-[2rem] font-semibold tracking-tight">Welcome to CultureLens</h1>
-            <p className="mt-1.5 max-w-3xl text-sm leading-relaxed text-ink-soft/95">
-              Tell us who you are and where you are from. Our AI automatically detects your language and adapts cultural analogies to hit home for you.
-            </p>
+          {/* Header */}
+          <div className="mb-6 flex flex-col gap-3 border-b border-[var(--border-subtle)] pb-5 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <p className="text-xs font-medium uppercase tracking-[0.11em] text-accent">
+                Profile setup
+              </p>
+              <h1 className="mt-1.5 text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
+                {cleanPreviewName
+                  ? `Welcome, ${cleanPreviewName}`
+                  : "Welcome to CultureLens"}
+              </h1>
+              <p className="mt-1.5 max-w-2xl text-sm leading-relaxed text-ink-soft sm:text-[15px]">
+                Set your name and home country so cultural analogies hit closer
+                to home.
+              </p>
+            </div>
+
+            {selectedCountryOption ? (
+              <div className="inline-flex w-fit items-center gap-2 rounded-[var(--radius-sm)] border border-[var(--border-cyan)] bg-surface-elevated px-3 py-1.5 text-xs font-medium text-foreground">
+                <Globe2 className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
+                <span>
+                  {selectedCountryOption.name} · {selectedCountryOption.region}
+                </span>
+              </div>
+            ) : null}
           </div>
 
-          <form onSubmit={onSubmit} className="flex min-h-0 flex-1 flex-col">
-            <div className="flex flex-col gap-4 min-h-0 flex-1 lg:grid lg:grid-cols-12 lg:gap-3">
-              <section className="min-h-0 rounded-[16px] border border-ink-soft/18 bg-surface-elevated/45 p-4 mb-4 lg:mb-0 lg:col-span-5">
-                <div className="space-y-6">
+          <form onSubmit={onSubmit} className="flex flex-col gap-6">
+            <div className="grid grid-cols-1 gap-6 lg:grid-cols-[0.92fr_1.08fr]">
+              {/* Left Column: Name + Country Search + Popular Chips */}
+              <section className="flex flex-col justify-between gap-5 rounded-[var(--radius-md)] border border-[var(--border-card)] bg-surface-elevated/45 p-5">
+                <div className="space-y-5">
                   <div>
-                    <label htmlFor="name" className="mb-1.5 block text-[11px] font-semibold uppercase tracking-[0.12em] text-ink-soft">
-                      Name
+                    <label
+                      htmlFor="name"
+                      className="mb-1.5 block text-xs font-medium text-ink-soft"
+                    >
+                      Your name
                     </label>
                     <input
                       id="name"
                       value={name}
                       onChange={(e) => setName(e.target.value)}
                       placeholder="e.g. Nikhil"
-                      className="surface-input h-10 w-full rounded-[12px] px-3.5 text-sm outline-none ring-1 placeholder:text-ink-soft/80 focus:ring-accent"
+                      className="surface-input min-h-[44px] w-full rounded-[var(--radius-sm)] px-3.5 py-2.5 text-sm outline-none ring-1 placeholder:text-ink-soft/75 focus:ring-accent"
                       maxLength={60}
                     />
                   </div>
 
-                  <div className="rounded-[12px] bg-accent/5 p-4 border border-accent/10">
-                    <p className="text-xs font-medium text-accent uppercase tracking-wider">Smart Detection Active</p>
-                    <p className="mt-1 text-xs text-ink-soft leading-relaxed">
-                      No need to select a language. Just type in your native tongue on the dashboard, and we'll decode it.
-                    </p>
-                  </div>
-                </div>
-              </section>
-
-              <section className="relative z-20 min-h-0 rounded-[16px] border border-ink-soft/18 bg-surface-elevated/45 p-4 lg:col-span-7">
-                <div className="grid min-h-0 gap-3 lg:grid-rows-[auto_1fr]">
-                  <CountryMap
-                    selectedCountry={selectedCountryOption?.name ?? ""}
-                    className="rounded-[12px]"
-                    svgHeightClassName="h-[132px] sm:h-[150px] lg:h-[136px] xl:h-[150px]"
-                  />
-
-                  <div className="min-h-0 mt-4 lg:mt-0">
-                    <label htmlFor="country" className="mb-1.5 block text-[11px] font-semibold uppercase tracking-[0.12em] text-ink-soft">
-                      Country
+                  <div>
+                    <label
+                      htmlFor="country"
+                      className="mb-1.5 block text-xs font-medium text-ink-soft"
+                    >
+                      Your country
                     </label>
                     <CountrySelector
                       id="country"
@@ -179,41 +196,111 @@ export default function OnboardingPage() {
                       onChange={setSelectedCountry}
                       showListByDefault={false}
                       dropdownMode="overlay"
-                      listMaxHeightClass="max-h-24 xl:max-h-28"
-                      listClassName="mt-2 rounded-[12px] p-1.5"
+                      listMaxHeightClass="max-h-48"
                     />
+
+                    {/* Popular quick-picks */}
+                    <div className="mt-3">
+                      <p className="mb-2 text-xs font-medium text-ink-muted">
+                        Quick select
+                      </p>
+                      <div className="flex flex-wrap gap-2">
+                        {POPULAR_COUNTRIES.map((country) => {
+                          const isSelected =
+                            selectedCountryOption?.name === country;
+                          return (
+                            <button
+                              key={country}
+                              type="button"
+                              onClick={() => setSelectedCountry(country)}
+                              className={`min-h-[34px] cursor-pointer rounded-[var(--radius-sm)] border px-3 py-1 text-xs font-medium transition-colors duration-150 ${
+                                isSelected
+                                  ? "border-accent bg-surface-elevated text-foreground"
+                                  : "border-[var(--border-card)] bg-transparent text-ink-soft hover:border-[var(--border-card-hover)] hover:text-foreground"
+                              }`}
+                            >
+                              {country}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
                   </div>
+                </div>
+
+                <div className="rounded-[var(--radius-md)] border border-[color-mix(in_srgb,var(--accent)_28%,transparent)] bg-[color-mix(in_srgb,var(--accent)_6%,var(--surface-elevated))] p-4">
+                  <div className="flex items-center gap-2 text-xs font-semibold text-accent">
+                    <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span>Smart language detection active</span>
+                  </div>
+                  <p className="mt-1 text-xs leading-relaxed text-ink-soft">
+                    No need to configure a language manually — type in any
+                    supported language on the dashboard and we&apos;ll adapt the
+                    output automatically.
+                  </p>
+                </div>
+              </section>
+
+              {/* Right Column: Interactive Map */}
+              <section className="flex flex-col justify-between gap-4 rounded-[var(--radius-md)] border border-[var(--border-card)] bg-surface-elevated/45 p-5">
+                <div className="flex items-center justify-between gap-2">
+                  <p className="text-xs font-medium text-ink-soft">
+                    Interactive world map
+                  </p>
+                  <span className="text-xs font-medium text-ink-muted">
+                    Click a country to select
+                  </span>
+                </div>
+
+                <CountryMap
+                  selectedCountry={selectedCountryOption?.name ?? ""}
+                  onSelectCountry={setSelectedCountry}
+                  svgHeightClassName="h-[220px] sm:h-[260px] lg:h-[300px]"
+                />
+
+                <div className="flex items-center justify-between rounded-[var(--radius-sm)] border border-[var(--border-subtle)] bg-surface-elevated px-3.5 py-2.5 text-xs">
+                  <span className="text-ink-muted">Cultural analogy lens</span>
+                  <span className="font-medium text-foreground">
+                    {selectedCountryOption
+                      ? `${selectedCountryOption.name} (${selectedCountryOption.region})`
+                      : "No country selected yet"}
+                  </span>
                 </div>
               </section>
             </div>
 
             {error ? (
-              <p className="status-error mt-2 rounded-[10px] px-3 py-2 text-sm">{error}</p>
+              <p className="status-error rounded-[var(--radius-sm)] px-3.5 py-2.5 text-sm">
+                {error}
+              </p>
             ) : null}
 
-            <div className="relative z-10 mt-3 shrink-0 border-t border-ink-soft/15 pt-3">
-              <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between">
-                <p className="text-xs text-ink-soft/90">
-                  You can change your name or country anytime from your profile.
-                </p>
+            {/* Footer Action Bar */}
+            <div className="flex flex-col gap-3 border-t border-[var(--border-subtle)] pt-5 sm:flex-row sm:items-center sm:justify-between">
+              <p className="text-xs text-ink-soft">
+                You can update your name or country anytime from your profile.
+              </p>
 
-                <div className="grid w-full gap-2 sm:w-auto sm:min-w-[320px] sm:grid-cols-2">
-                  <button
-                    type="button"
-                    onClick={() => void onSkip()}
-                    disabled={isSubmitting}
-                    className="btn-ghost h-10 w-full px-5 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-70"
-                  >
-                    Skip for now
-                  </button>
-                  <button
-                    disabled={isSubmitting}
-                    type="submit"
-                    className="btn-primary h-10 w-full px-5 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-70"
-                  >
-                    {isSubmitting ? "Saving details..." : "Continue"}
-                  </button>
-                </div>
+              <div className="grid w-full gap-2.5 sm:w-auto sm:min-w-[320px] sm:grid-cols-2">
+                <button
+                  type="button"
+                  onClick={() => void onSkip()}
+                  disabled={isSubmitting}
+                  className="btn-secondary min-h-[44px] w-full cursor-pointer px-5 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-70"
+                >
+                  Skip for now
+                </button>
+                <button
+                  disabled={isSubmitting}
+                  type="submit"
+                  className="btn-primary group min-h-[44px] w-full cursor-pointer gap-2 px-5 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-70"
+                >
+                  <span>{isSubmitting ? "Saving…" : "Continue"}</span>
+                  <ArrowRight
+                    className="h-4 w-4 transition-transform duration-150 group-hover:translate-x-0.5"
+                    aria-hidden="true"
+                  />
+                </button>
               </div>
             </div>
           </form>

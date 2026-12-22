@@ -43,11 +43,9 @@ export function ExplainLoading() {
             <div className="absolute inset-3 rounded-full border border-[color-mix(in_srgb,var(--accent)_24%,transparent)]" />
 
             {/* Rotating cyan aperture arc */}
-            <motion.svg
+            <svg
               viewBox="0 0 100 100"
-              className="absolute inset-0 h-full w-full"
-              animate={shouldReduceMotion ? undefined : { rotate: 360 }}
-              transition={{ duration: 2.4, repeat: Infinity, ease: "linear" }}
+              className="lens-spin absolute inset-0 h-full w-full"
               aria-hidden="true"
             >
               <circle
@@ -56,18 +54,16 @@ export function ExplainLoading() {
                 r="44"
                 fill="none"
                 stroke="var(--accent)"
-                strokeWidth="2"
+                strokeWidth="2.5"
                 strokeLinecap="square"
                 strokeDasharray="64 212"
               />
-            </motion.svg>
+            </svg>
 
             {/* Counter-rotating inner aperture arc */}
-            <motion.svg
+            <svg
               viewBox="0 0 100 100"
-              className="absolute inset-4 h-[calc(100%-2rem)] w-[calc(100%-2rem)]"
-              animate={shouldReduceMotion ? undefined : { rotate: -360 }}
-              transition={{ duration: 3.6, repeat: Infinity, ease: "linear" }}
+              className="lens-spin-reverse absolute inset-4 h-[calc(100%-2rem)] w-[calc(100%-2rem)]"
               aria-hidden="true"
             >
               <circle
@@ -76,23 +72,15 @@ export function ExplainLoading() {
                 r="42"
                 fill="none"
                 stroke="var(--accent)"
-                strokeOpacity="0.45"
+                strokeOpacity="0.5"
                 strokeWidth="1.5"
                 strokeDasharray="36 228"
               />
-            </motion.svg>
+            </svg>
 
             {/* Center lens focal point */}
             <div className="relative flex h-10 w-10 items-center justify-center rounded-[var(--radius-sm)] border border-[var(--border-cyan)] bg-surface-elevated">
-              <motion.div
-                animate={
-                  shouldReduceMotion
-                    ? undefined
-                    : { opacity: [0.45, 1, 0.45], scale: [0.9, 1.1, 0.9] }
-                }
-                transition={{ duration: 1.6, repeat: Infinity, ease: "easeInOut" }}
-                className="h-2 w-2 rounded-[2px] bg-accent"
-              />
+              <div className="lens-pulse h-2 w-2 rounded-[2px] bg-accent" />
             </div>
           </div>
 
@@ -114,16 +102,7 @@ export function ExplainLoading() {
 
           {/* Flat Progress Sweep */}
           <div className="relative mt-5 h-1.5 w-full overflow-hidden rounded-[var(--radius-sm)] border border-[var(--border-subtle)] bg-surface-elevated">
-            <motion.div
-              initial={{ left: "-35%" }}
-              animate={shouldReduceMotion ? { left: "30%" } : { left: "100%" }}
-              transition={
-                shouldReduceMotion
-                  ? undefined
-                  : { duration: 1.6, repeat: Infinity, ease: "easeInOut" }
-              }
-              className="absolute top-0 bottom-0 w-1/3 bg-accent"
-            />
+            <div className="lens-sweep absolute top-0 bottom-0 left-0 w-1/3 bg-accent" />
           </div>
         </div>
 

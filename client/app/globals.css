@@ -275,6 +275,53 @@ h6 {
   box-shadow: 0 10px 26px color-mix(in srgb, var(--accent) 22%, transparent);
 }
 
+/* Loader lens animations (compositor-driven, unaffected by React re-renders) */
+@keyframes lens-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes lens-pulse {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(0.9);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+}
+
+@keyframes lens-sweep {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(400%);
+  }
+}
+
+.lens-spin {
+  animation: lens-spin 2.4s linear infinite;
+}
+
+.lens-spin-reverse {
+  animation: lens-spin 3.6s linear infinite reverse;
+}
+
+.lens-pulse {
+  animation: lens-pulse 1.6s ease-in-out infinite;
+}
+
+.lens-sweep {
+  animation: lens-sweep 1.5s ease-in-out infinite;
+}
+
 /* RESTYLE: Removed hero-float animation */
 @media (prefers-reduced-motion: reduce) {
   *,

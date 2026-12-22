@@ -81,13 +81,13 @@ export function CountrySelector({
         onChange={(e) => onChange(e.target.value)}
         placeholder="Start typing your country…"
         autoComplete="off"
-        className="surface-input w-full rounded-xl px-4 py-3 text-sm outline-none ring-1 placeholder:text-ink-soft focus:ring-accent"
+        className="surface-input min-h-[44px] w-full rounded-[var(--radius-sm)] px-3.5 py-2.5 text-sm outline-none ring-1 placeholder:text-ink-soft focus:ring-accent"
       />
       {shouldShowList && filtered.length > 0 ? (
         <div
-          className={`surface-input grid ${listMaxHeightClass} gap-1.5 overflow-auto rounded-xl border p-2 ${
+          className={`surface-input grid ${listMaxHeightClass} gap-1.5 overflow-auto rounded-[var(--radius-md)] border border-[var(--border-card)] p-2 ${
             dropdownMode === "overlay"
-              ? "absolute inset-x-0 top-[calc(100%+0.5rem)] z-50 mt-0 shadow-[0_18px_44px_rgba(0,0,0,0.42)]"
+              ? "absolute inset-x-0 top-[calc(100%+0.5rem)] z-50 mt-0 shadow-lg"
               : "mt-3"
           } ${listClassName ?? ""}`}
         >
@@ -98,10 +98,10 @@ export function CountrySelector({
                 type="button"
                 key={country.code}
                 onClick={() => select(country.name)}
-                className={`flex items-center justify-between rounded-lg px-3 py-2 text-left text-sm transition ${
+                className={`flex min-h-[40px] cursor-pointer items-center justify-between rounded-[var(--radius-sm)] px-3 py-2 text-left text-sm transition-colors duration-150 ${
                   isSelected
-                    ? "bg-accent text-[#03121d]"
-                    : "surface-chip ring-1 hover:opacity-90"
+                    ? "bg-accent font-medium text-[#03121d]"
+                    : "surface-chip border border-[var(--border-subtle)] hover:border-[var(--border-card-hover)]"
                 }`}
               >
                 <span>{country.name}</span>
