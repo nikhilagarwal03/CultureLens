@@ -1,179 +1,152 @@
-<div align="center">
+ <div align="center">
 
 <img src="https://culturelensai.vercel.app/logo_2.png" alt="CultureLens" width="88" />
 
 # CultureLens
 
-**An AI-powered cultural interpretation engine for the global internet.**
+**The internet speaks many languages. Culture is another story.**
 
-CultureLens explains memes, slang, and traditions from any culture using analogies drawn from the user's own — turning "I don't get it" into an instant, relatable explanation.
+An experiment in making the internet a little less confusing.
 
-[**Live Demo**](https://culturelensai.vercel.app) · [**Launch Video (30s)**](docs/media/launch-video.mp4) · [**Demo Video**](https://youtu.be/2RJXygec9Sc) · [**Write-up on Medium**](https://medium.com/@agarwalnikhil909/the-internet-is-global-but-culture-isnt-building-culturelens-016daef78f68) · [**Report an Issue**](https://github.com/nikhilagarwal03/CultureLens/issues)
+CultureLens helps you understand memes, slang, traditions, and cultural references from around the world — explained through the lens of your own culture.
 
-![Next.js](https://img.shields.io/badge/Next.js-16-000000?logo=next.js&logoColor=white)
-![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)
-![MongoDB](https://img.shields.io/badge/MongoDB-Mongoose-47A248?logo=mongodb&logoColor=white)
-![Redis](https://img.shields.io/badge/Upstash-Redis-DC382D?logo=redis&logoColor=white)
-![Tests](https://img.shields.io/badge/Tests-Jest%20%2B%20Playwright-C21325?logo=jest&logoColor=white)
-![Deployed on Vercel](https://img.shields.io/badge/Deployed-Vercel-000000?logo=vercel&logoColor=white)
+[Live App](https://culturelensai.vercel.app) · [Launch Video](docs/media/launch-video.mp4) · [Read the Story](https://medium.com/@agarwalnikhil909/the-internet-is-global-but-culture-isnt-building-culturelens-016daef78f68)
 
 </div>
 
 ---
 
-## Contents
+## The idea
 
-- [Overview](#overview)
-- [How It Works](#how-it-works)
-- [Launch Video & Screenshots](#launch-video--screenshots)
-- [Features](#features)
-- [Engineering Highlights](#engineering-highlights)
-- [Tech Stack](#tech-stack)
-- [Architecture](#architecture)
-- [Project Structure](#project-structure)
-- [Getting Started](#getting-started)
-- [Testing & Quality](#testing--quality)
-- [Deployment](#deployment)
-- [Roadmap](#roadmap)
+Ever come across a meme, slang, or reference on the internet that everyone seems to understand except you?
 
----
+You can translate the words. You can even look up their definitions. But that doesn't necessarily mean you'll understand the joke, the reference, or why it matters to people.
 
-## Overview
+That's the gap CultureLens tries to solve.
 
-Translation tools convert words. They don't convert **meaning**. A user unfamiliar with American football has no context for why the Super Bowl is culturally significant, even if every word in the sentence is translated correctly.
+Instead of simply explaining what something means, it explores where it comes from, why people relate to it, and how it compares to something familiar in your own culture.
 
-CultureLens closes that gap. Given any cultural reference — a meme, a piece of slang, a tradition, a trending topic — it identifies the reference, explains where it comes from, and reframes it through an analogy from the user's own culture.
+For example:
 
-> **Input:** *What is the Super Bowl?*
->
-> **Output for an Indian user:** The Super Bowl is comparable to the IPL Final combined with the scale of a national festival — it's the championship game of American football and one of the biggest sporting and entertainment events in the United States.
+**What is the Super Bowl?**
 
-## How It Works
+An explanation for someone from India might compare it to the IPL Final, combined with the scale of a national festival.
 
-Every query runs through a five-stage pipeline rather than returning a single block of AI-generated text:
+Not just a translation. A little cultural context.
 
+## See it in action
+
+The quickest way to understand CultureLens is to try it yourself.
+
+https://github.com/user-attachments/assets/768a3d53-bf34-46f7-abc8-747f993a37aa
+
+[Try CultureLens →](https://culturelensai.vercel.app)
+
+## What it does
+
+- **Cultural interpretation** — Understand references, memes, slang, traditions, and trending topics.
+- **Local analogies** — Relates unfamiliar cultural concepts to things you already know.
+- **Interactive globe** — Choose your cultural background through a world map.
+- **Trending references** — Discover what people are searching for.
+- **Shareable cards** — Turn explanations into shareable links.
+- **Multiple languages** — Localize explanations using Lingo.dev.
+- **Guest experience** — Get started without creating an account.
+
+## How it works
+
+I wanted the output to feel more like a cultural breakdown than another generic AI response.
+
+Every query goes through a pipeline:
+
+```text
+        Your Question
+              |
+              v
+    Reference & Context Detection
+              |
+              v
+      Culture-aware Prompt
+              |
+              v
+       OpenRouter (LLM)
+              |
+              v
+       Lingo.dev Localization
+              |
+              v
+       Structured Response
+              |
+              v
+         Cached Result
 ```
-User Input
-   │
-   ▼
-Reference Detection & Cultural Context Analysis
-   │
-   ▼
-Prompt Construction (culture-aware)
-   │
-   ▼
-LLM Generation — OpenRouter
-   │
-   ▼
-Localization — Lingo.dev
-   │
-   ▼
-Structured, Cached Response
-```
 
-The final response is broken into five layers so users get a structured explanation, not a wall of text: **Reference**, **Origin Culture**, **Cultural Impact**, **Local Analogy**, and **Context**.
+The final explanation is organized into five layers:
 
-## Launch Video & Screenshots
-
-<p align="center">
-  <a href="docs/media/launch-video.mp4" title="Watch the 30s CultureLens launch video">
-    <img src="docs/media/poster.jpg" alt="CultureLens — 30s Launch Video (click to watch)" width="720" />
-  </a>
-</p>
-<p align="center">
-  <sub>Click the preview above to watch the <a href="docs/media/launch-video.mp4">30-second launch video (MP4)</a>.</sub>
-</p>
-
-| Hero & Lens Aesthetic | 4-Layer Cultural Breakdown |
+| Layer | What it explains |
 |---|---|
-| ![CultureLens — Hero](docs/media/screen-hero.jpg) | ![CultureLens — 4-Layer Breakdown](docs/media/screen-breakdown.jpg) |
+| Reference | What are we actually talking about? |
+| Origin Culture | Where did it come from? |
+| Cultural Impact | Why does it matter? |
+| Local Analogy | What is something similar in your culture? |
+| Context | What else should you know? |
 
-| One Reference, Every Culture | Shareable Cultural Cards |
+## A little about what's under the hood
+
+CultureLens is built as a single full-stack Next.js application. The frontend and backend live in the same codebase, with API routes handling the server-side logic.
+
+A few implementation decisions worth mentioning:
+
+- **Caching:** Upstash Redis helps avoid repeated LLM calls for previously processed queries, reducing unnecessary latency and API usage.
+- **Structured API layer:** Shared validation, error handling, and response utilities keep API routes consistent.
+- **Server/client separation:** Database operations and API keys stay within server-side code.
+- **Testing:** Jest and Testing Library for unit tests, with Playwright for end-to-end flows.
+- **Performance:** Lighthouse CI and autocannon are used for performance checks and API load testing.
+- **Configuration:** Startup checks help identify missing environment variables instead of letting configuration issues fail silently later.
+
+## Built with
+
+| Area | Tools |
 |---|---|
-| ![CultureLens — Country Switcher](docs/media/poster.jpg) | ![CultureLens — Share Card](docs/media/screen-share.jpg) |
-
-## Features
-
-| Feature | Description |
-|---|---|
-| **Cultural Analogy Engine** | Converts a cultural reference into a structured, relatable explanation grounded in the user's own culture |
-| **Interactive Globe Onboarding** | Culture/country selection through a D3-geo + TopoJSON world map |
-| **Trending References** | Surfaces recently searched cultural references |
-| **Shareable Cultural Cards** | Every result can be turned into a permalinked, social-ready card at `/cards/[slug]` |
-| **Multi-Language Output** | Explanations localized in real time via Lingo.dev |
-| **Guest Mode** | No account required — name + country is enough to personalize results |
-| **Usage Metrics** | Lightweight visitor-count and metrics endpoints for product analytics |
-
-## Engineering Highlights
-
-Notes for anyone reviewing this as a technical artifact rather than a product:
-
-- **Caching strategy** — Upstash Redis sits in front of the LLM call to cut cost and latency on repeated or similar queries, rather than hitting OpenRouter on every request.
-- **Structured, validated API layer** — every route handler goes through a shared validation/error/response layer (`lib/server/api`) instead of ad hoc `try/catch` blocks per route.
-- **Separation of client and server concerns** — despite being a single Next.js app, browser-side logic (`lib/client`) and server-only logic (`lib/server`) are cleanly separated, keeping API keys and DB access out of the client bundle.
-- **Automated testing at two levels** — unit tests (Jest + Testing Library) for logic and components, and Playwright E2E specs covering the real user flow (dashboard search, mobile responsiveness).
-- **Performance budget enforced in CI** — Lighthouse CI runs against the built app, and `autocannon` is used for load testing the API routes.
-- **Config-aware startup** — the app detects missing environment configuration at boot (`getPhase1ConfigStatus`) rather than failing silently at request time.
-
-## Tech Stack
-
-CultureLens is a single full-stack **Next.js 16** application (App Router) — there is no separate backend service; API routes and server logic live in the same codebase as the UI.
-
-| Layer | Technology |
-|---|---|
-| Framework | Next.js 16 (App Router, TypeScript) |
-| Styling / Motion | Tailwind CSS 4, Framer Motion |
-| Map Visualization | D3-geo, TopoJSON, world-atlas |
-| AI / LLM | OpenRouter |
+| Framework | Next.js 16, TypeScript |
+| Styling | Tailwind CSS 4 |
+| Animations | Framer Motion |
+| Maps | D3-geo, TopoJSON, world-atlas |
+| AI | OpenRouter |
 | Localization | Lingo.dev SDK |
-| Database | MongoDB (Mongoose) |
+| Database | MongoDB, Mongoose |
 | Caching | Upstash Redis |
 | Testing | Jest, Testing Library, Playwright |
-| Performance | Lighthouse CI, autocannon |
-| CI/CD | GitHub Actions, Vercel |
+| Deployment | Vercel, GitHub Actions |
 
-## Architecture
+## Project structure
 
-```mermaid
-flowchart LR
-    U[Browser] -->|HTTP| A[Next.js App Router]
-    A --> API[API Routes /app/api]
-    API --> V[Validation & Error Layer]
-    V --> AI[AI Pipeline<br/>reference & trend detection]
-    AI --> OR[(OpenRouter LLM)]
-    V --> C{Cache hit?}
-    C -->|yes| R[Upstash Redis]
-    C -->|no| OR
-    OR --> L[Lingo.dev Localization]
-    L --> DB[(MongoDB via Mongoose)]
-    L --> A
+```text
+CultureLens/
+└── client/
+    ├── app/
+    │   ├── api/              # API routes
+    │   ├── app/              # Main experience
+    │   ├── cards/[slug]/     # Shareable cards
+    │   └── onboarding/       # Guest onboarding
+    ├── components/           # UI components
+    ├── lib/
+    │   ├── client/           # Browser-side utilities
+    │   └── server/
+    │       ├── ai/           # AI pipeline and prompts
+    │       ├── api/          # Validation and responses
+    │       ├── db/           # Database services
+    │       └── localization/ # Lingo.dev integration
+    ├── e2e/                  # Playwright tests
+    └── scripts/              # Utility scripts
 ```
 
-## Project Structure
+## Running it locally
 
-```
-CultureLens
-└── client                     # Next.js app — frontend and backend in one codebase
-    ├── app
-    │   ├── api                # route handlers: explain, cards, trending,
-    │   │                      #   languages, metrics, health, visitor-count
-    │   ├── app                # main query/result experience
-    │   ├── cards/[slug]        # shareable cultural card pages
-    │   ├── onboarding          # guest onboarding (name, country, globe picker)
-    │   └── profile, developer  # secondary pages
-    ├── components              # landing, navbar, providers, ui
-    ├── lib
-    │   ├── client               # browser-side API calls, storage, search helpers
-    │   └── server
-    │       ├── ai                # LLM prompts, reference/trend detection, caching
-    │       ├── api                # request validation, error handling, responses
-    │       ├── db                 # Mongoose models + services
-    │       └── localization        # Lingo.dev integration
-    ├── e2e                     # Playwright specs
-    └── scripts                 # db-init, lingo-check, load-test
-```
+Want to explore the code or run your own instance?
 
-## Getting Started
+You'll need Node.js, a MongoDB connection, and API credentials for the services listed below.
+
+**1. Clone the repository**
 
 ```bash
 git clone https://github.com/nikhilagarwal03/CultureLens.git
@@ -181,7 +154,9 @@ cd CultureLens/client
 npm install
 ```
 
-Create `.env.local` in `client/`:
+**2. Configure environment variables**
+
+Create a `.env.local` file inside the `client` directory.
 
 ```env
 # Database
@@ -191,64 +166,72 @@ MONGODB_DB_NAME=culturelens
 # AI
 OPENROUTER_API_KEY=your_openrouter_api_key
 
-# Localization (Lingo.dev)
+# Localization
 LINGO_API_KEY=your_lingo_api_key
 LINGO_ENGINE_ID=your_lingo_engine_id
 
-# Caching (Upstash Redis)
+# Caching
 UPSTASH_REDIS_REST_URL=your_upstash_redis_rest_url
 UPSTASH_REDIS_REST_TOKEN=your_upstash_redis_rest_token
 
-# App config
+# App configuration
 NEXT_PUBLIC_APP_NAME=CultureLens
 NEXT_PUBLIC_APP_URL=http://localhost:3000
 NEXT_PUBLIC_API_BASE_URL=http://localhost:3000
 NEXT_PUBLIC_DEFAULT_USER_LANGUAGE=en
 ```
 
-> Ensure your MongoDB Atlas cluster is reachable and your IP is whitelisted (or use `0.0.0.0/0` for local development).
+Make sure your MongoDB cluster is accessible and your credentials are configured correctly.
+
+**3. Start the development server**
 
 ```bash
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000).
+Visit [http://localhost:3000](http://localhost:3000).
 
-## Testing & Quality
+## Testing
+
+A few commands for exploring the project's testing and development utilities:
 
 ```bash
-npm run test            # unit tests (Jest)
-npm run test:coverage   # unit tests with coverage
-npm run test:e2e        # end-to-end tests (Playwright)
-npm run lint             # ESLint
-npm run perf:frontend    # Lighthouse CI performance audit
-npm run perf:load        # API load testing (autocannon)
-npm run db:init          # initialize local MongoDB collections/indexes
-npm run lingo:check      # validate Lingo.dev configuration
+npm run test
+npm run test:coverage
+npm run test:e2e
+npm run lint
+npm run perf:frontend
+npm run perf:load
+npm run db:init
+npm run lingo:check
 ```
 
-## Deployment
+## What's next?
 
-Deploys to **Vercel**:
+There are a few directions I'd like to explore:
 
-1. Push the repository to GitHub
-2. Import it into Vercel
-3. Add the environment variables listed above
-4. Deploy
+- A browser extension for explaining references while browsing.
+- A mobile version of CultureLens.
+- A cultural knowledge graph to connect related references.
+- A personalized cultural discovery feed.
+- AI-powered trend analytics.
 
-## Roadmap
+## A note from the builder
 
-- Browser extension for instant meme explanations
-- Mobile application
-- Cultural knowledge graph
-- Personalized cultural discovery feed
-- AI-powered trend analytics dashboard
+CultureLens started with a simple observation: the internet has made content global, but understanding it still depends heavily on where you come from.
+
+I built this project during the Lingo.dev Hackathon, exploring how AI and localization could work together to make cultural context more accessible.
+
+It was also a good opportunity to experiment with building a complete product — from the user experience and AI workflow to APIs, caching, and deployment.
+
+It's still a work in progress, but that's part of the fun.
 
 ---
 
 <div align="center">
 
-Built by **[Nikhil Agarwal](https://github.com/nikhilagarwal03)** · [Read the full write-up →](https://medium.com/@agarwalnikhil909/the-internet-is-global-but-culture-isnt-building-culturelens-016daef78f68)
+**Made by [Nikhil Agarwal](https://github.com/nikhilagarwal03)**
+
+[GitHub](https://github.com/nikhilagarwal03) · [Portfolio](https://nikhilagarwalportfolio.vercel.app) · [Medium](https://medium.com/@agarwalnikhil909/the-internet-is-global-but-culture-isnt-building-culturelens-016daef78f68)
 
 </div>
-
