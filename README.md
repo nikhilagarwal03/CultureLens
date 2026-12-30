@@ -18,23 +18,7 @@ CultureLens helps you understand memes, slang, traditions, and cultural referenc
 
 ## The idea
 
-<<<<<<< HEAD
-- [Overview](#overview)
-- [How It Works](#how-it-works)
-- [Launch Video & Screenshots](#launch-video--screenshots)
-- [Features](#features)
-- [Engineering Highlights](#engineering-highlights)
-- [Tech Stack](#tech-stack)
-- [Architecture](#architecture)
-- [Project Structure](#project-structure)
-- [Getting Started](#getting-started)
-- [Testing & Quality](#testing--quality)
-- [Benchmark Highlights](#benchmark-highlights)
-- [Deployment](#deployment)
-- [Roadmap](#roadmap)
-=======
 Ever come across a meme, slang, or reference on the internet that everyone seems to understand except you?
->>>>>>> 2c6195e07fe7ae5a8c515fb112fc7e85817dff65
 
 You can translate the words. You can even look up their definitions. But that doesn't necessarily mean you'll understand the joke, the reference, or why it matters to people.
 
@@ -112,7 +96,7 @@ CultureLens is built as a single full-stack Next.js application. The frontend an
 
 A few implementation decisions worth mentioning:
 
-- **Caching:** Upstash Redis helps avoid repeated LLM calls for previously processed queries, reducing unnecessary latency and API usage.
+- **Caching:** An in-memory `globalThis` LRU-style cache (`lib/server/ai/cache.ts`) caches normalized explanations for 1 hour to skip repeat LLM calls, while Upstash Redis powers atomic visitor counting (`/api/visitor-count`).
 - **Structured API layer:** Shared validation, error handling, and response utilities keep API routes consistent.
 - **Server/client separation:** Database operations and API keys stay within server-side code.
 - **Testing:** Jest and Testing Library for unit tests, with Playwright for end-to-end flows.
@@ -123,49 +107,11 @@ A few implementation decisions worth mentioning:
 
 | Area | Tools |
 |---|---|
-<<<<<<< HEAD
-| ![CultureLens — Country Switcher](docs/media/poster.jpg) | ![CultureLens — Share Card](docs/media/screen-share.jpg) |
-
-## Features
-
-| Feature | Description |
-|---|---|
-| **Cultural Analogy Engine** | Converts a cultural reference into a structured, relatable explanation grounded in the user's own culture |
-| **Interactive Globe Onboarding** | Culture/country selection through a D3-geo + TopoJSON world map |
-| **Trending References** | Surfaces recently searched cultural references |
-| **Shareable Cultural Cards** | Every result can be turned into a permalinked, social-ready card at `/cards/[slug]` |
-| **Multi-Language Output** | Explanations localized in real time via Lingo.dev |
-| **Guest Mode** | No account required — name + country is enough to personalize results |
-| **Usage Metrics** | Lightweight visitor-count and metrics endpoints for product analytics |
-
-## Engineering Highlights
-
-Notes for anyone reviewing this as a technical artifact rather than a product:
-
-- **Caching strategy** — An in-memory `globalThis` LRU-style cache (`lib/server/ai/cache.ts`) caches normalized explanations for 1 hour to skip repeat LLM calls, while Upstash Redis powers atomic visitor counting (`/api/visitor-count`).
-- **Structured, validated API layer** — every route handler goes through a shared validation/error/response layer (`lib/server/api`) instead of ad hoc `try/catch` blocks per route.
-- **Separation of client and server concerns** — despite being a single Next.js app, browser-side logic (`lib/client`) and server-only logic (`lib/server`) are cleanly separated, keeping API keys and DB access out of the client bundle.
-- **Automated testing at two levels** — unit tests (Jest + Testing Library) for logic and components, and Playwright E2E specs covering the real user flow (dashboard search, mobile responsiveness).
-- **Performance budget enforced in CI** — Lighthouse CI runs against the built app, and `autocannon` is used for load testing the API routes.
-- **Config-aware startup** — the app detects missing environment configuration at boot (`getPhase1ConfigStatus`) rather than failing silently at request time.
-
-## Tech Stack
-
-CultureLens is a single full-stack **Next.js 16** application (App Router) — there is no separate backend service; API routes and server logic live in the same codebase as the UI.
-
-| Layer | Technology |
-|---|---|
-| Framework | Next.js 16 (App Router, TypeScript) |
-| Styling / Motion | Tailwind CSS 4, Framer Motion |
-| Map Visualization | D3-geo, TopoJSON, world-atlas |
-| AI / LLM | OpenRouter |
-=======
 | Framework | Next.js 16, TypeScript |
 | Styling | Tailwind CSS 4 |
 | Animations | Framer Motion |
 | Maps | D3-geo, TopoJSON, world-atlas |
 | AI | OpenRouter |
->>>>>>> 2c6195e07fe7ae5a8c515fb112fc7e85817dff65
 | Localization | Lingo.dev SDK |
 | Database | MongoDB, Mongoose |
 | Caching | Upstash Redis |
@@ -260,7 +206,6 @@ npm run db:init
 npm run lingo:check
 ```
 
-<<<<<<< HEAD
 ## Benchmark Highlights
 
 Evaluated on a **40-reference labelled dataset** (internet slang, global events, regional expressions, ambiguous terms, and paraphrased repeats) using live OpenRouter `:free` routing and `2.2s` rate-limit pacing ([full report](docs/benchmark-results.md)):
@@ -275,10 +220,7 @@ Evaluated on a **40-reference labelled dataset** (internet slang, global events,
 
 > **Key takeaways from the run:** Adding an `AbortController` fetch timeout to `openrouter.ts`, scoping country analogy anchors by domain (`slang` vs. `sports`), and backing `cache.ts` with Upstash Redis will cut tail latency and improve analogy diversity in production.
 
-## Deployment
-=======
 ## What's next?
->>>>>>> 2c6195e07fe7ae5a8c515fb112fc7e85817dff65
 
 There are a few directions I'd like to explore:
 
