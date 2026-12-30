@@ -33,6 +33,7 @@ CultureLens explains memes, slang, and traditions from any culture using analogi
 - [Project Structure](#project-structure)
 - [Getting Started](#getting-started)
 - [Testing & Quality](#testing--quality)
+- [Benchmark Highlights](#benchmark-highlights)
 - [Deployment](#deployment)
 - [Roadmap](#roadmap)
 
@@ -108,7 +109,7 @@ The final response is broken into five layers so users get a structured explanat
 
 Notes for anyone reviewing this as a technical artifact rather than a product:
 
-- **Caching strategy** — Upstash Redis sits in front of the LLM call to cut cost and latency on repeated or similar queries, rather than hitting OpenRouter on every request.
+- **Caching strategy** — An in-memory `globalThis` LRU-style cache (`lib/server/ai/cache.ts`) caches normalized explanations for 1 hour to skip repeat LLM calls, while Upstash Redis powers atomic visitor counting (`/api/visitor-count`).
 - **Structured, validated API layer** — every route handler goes through a shared validation/error/response layer (`lib/server/api`) instead of ad hoc `try/catch` blocks per route.
 - **Separation of client and server concerns** — despite being a single Next.js app, browser-side logic (`lib/client`) and server-only logic (`lib/server`) are cleanly separated, keeping API keys and DB access out of the client bundle.
 - **Automated testing at two levels** — unit tests (Jest + Testing Library) for logic and components, and Playwright E2E specs covering the real user flow (dashboard search, mobile responsiveness).
@@ -226,6 +227,20 @@ npm run perf:load        # API load testing (autocannon)
 npm run db:init          # initialize local MongoDB collections/indexes
 npm run lingo:check      # validate Lingo.dev configuration
 ```
+
+## Benchmark Highlights
+
+Evaluated on a **40-reference labelled dataset** (internet slang, global events, regional expressions, ambiguous terms, and paraphrased repeats) using live OpenRouter `:free` routing and `2.2s` rate-limit pacing ([full report](docs/benchmark-results.md)):
+
+| Metric | Measured Result |
+|---|---|
+| **Reference Detection** | **100.0%** candidate match (`40/40`) · **95.0%** kind match (`38/40`) |
+| **Output Reliability** | **97.5%** valid 5-field JSON (`39/40`) · **1** graceful fallback on upstream hang |
+| **Non-LLM Request Share** | **22.5%** (`8/8` paraphrased repeats served from cache + `1` fallback) |
+| **Latency (`P50` / `P95`)** | **0.1 ms / 0.6 ms** (cache hit) · **21.1 s / 82.2 s** (cold `:free` LLM) |
+| **Token Usage** | **1,893** avg tokens/call (`58,672` total across 31 live calls · `$0.00` on `:free`) |
+
+> **Key takeaways from the run:** Adding an `AbortController` fetch timeout to `openrouter.ts`, scoping country analogy anchors by domain (`slang` vs. `sports`), and backing `cache.ts` with Upstash Redis will cut tail latency and improve analogy diversity in production.
 
 ## Deployment
 
